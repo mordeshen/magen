@@ -216,23 +216,23 @@ export default function PairPage() {
           align-items: center;
           justify-content: center;
           padding: clamp(1rem, 4vw, 3rem);
-          background: var(--bg-primary, #1c1917);
+          background: var(--bg-primary, var(--stone-900));
           font-family: 'Heebo', sans-serif;
-          color: var(--text-primary, #e7e5e4);
+          color: var(--text-primary, var(--stone-200));
         }
 
         .section-tag {
           font-size: 0.7rem;
           font-weight: 700;
           letter-spacing: 0.15em;
-          color: var(--accent-primary, #d97706);
+          color: var(--accent-primary, var(--accent-primary));
           margin-bottom: 1.5rem;
           display: block;
         }
 
         .pair-card {
-          background: var(--bg-elevated, #292524);
-          border: 1px solid var(--border-default, #44403c);
+          background: var(--bg-elevated, var(--stone-800));
+          border: 1px solid var(--border-default, var(--stone-700));
           border-radius: 8px;
           padding: clamp(1.5rem, 3vw, 2.5rem);
           max-width: 420px;
@@ -246,24 +246,24 @@ export default function PairPage() {
           line-height: 1.3;
           letter-spacing: -0.02em;
           margin: 0 0 0.75rem 0;
-          color: var(--text-primary, #e7e5e4);
+          color: var(--text-primary, var(--stone-200));
         }
 
         .pair-text {
           font-weight: 400;
           font-size: 1rem;
           line-height: 1.7;
-          color: var(--text-secondary, #a8a29e);
+          color: var(--text-secondary, var(--stone-400));
           margin: 0 0 0.5rem 0;
         }
 
         .pair-text strong {
-          color: var(--text-primary, #e7e5e4);
+          color: var(--text-primary, var(--stone-200));
         }
 
         .pair-text-secondary {
           font-size: 0.875rem;
-          color: var(--text-secondary, #a8a29e);
+          color: var(--text-secondary, var(--stone-400));
           margin: 1rem 0 0 0;
           line-height: 1.6;
         }
@@ -278,16 +278,16 @@ export default function PairPage() {
           font-size: 0.875rem;
           font-weight: 600;
           margin-bottom: 0.4rem;
-          color: var(--text-primary, #e7e5e4);
+          color: var(--text-primary, var(--stone-200));
         }
 
         .pair-input {
           width: 100%;
           padding: 0.75em 0.85em;
-          border: 1px solid var(--border-default, #44403c);
+          border: 1px solid var(--border-default, var(--stone-700));
           border-radius: 6px;
-          background: var(--bg-primary, #1c1917);
-          color: var(--text-primary, #e7e5e4);
+          background: var(--bg-primary, var(--stone-900));
+          color: var(--text-primary, var(--stone-200));
           font-family: 'Heebo', sans-serif;
           font-size: 1rem;
           outline: none;
@@ -296,14 +296,14 @@ export default function PairPage() {
         }
 
         .pair-input:focus {
-          border-color: var(--accent-primary, #d97706);
+          border-color: var(--accent-primary, var(--accent-primary));
         }
 
         .pair-btn {
           margin-top: 1rem;
           width: 100%;
-          background: var(--accent-primary, #d97706);
-          color: var(--text-inverse, #1c1917);
+          background: var(--accent-primary, var(--accent-primary));
+          color: var(--text-inverse, var(--stone-900));
           font-weight: 700;
           font-size: 0.9rem;
           letter-spacing: 0.02em;
@@ -316,7 +316,7 @@ export default function PairPage() {
         }
 
         .pair-btn:hover:not(:disabled) {
-          background: var(--accent-hover, #c2410c);
+          background: var(--accent-hover, var(--accent-hover));
         }
 
         .pair-btn:disabled {
@@ -326,11 +326,11 @@ export default function PairPage() {
 
         .pair-google {
           background: #fff;
-          color: #1c1917;
+          color: var(--stone-900);
           margin-bottom: 0;
         }
         .pair-google:hover:not(:disabled) {
-          background: #f5f5f4;
+          background: var(--stone-50);
         }
 
         .pair-email {
@@ -347,11 +347,11 @@ export default function PairPage() {
           content: "";
           flex: 1;
           height: 1px;
-          background: var(--border-default, #44403c);
+          background: var(--border-default, var(--stone-700));
         }
         .pair-divider span {
           font-size: 0.8rem;
-          color: var(--text-secondary, #a8a29e);
+          color: var(--text-secondary, var(--stone-400));
         }
 
         .icon-circle {
@@ -367,25 +367,25 @@ export default function PairPage() {
         }
 
         .icon-success {
-          background: rgba(22, 163, 74, 0.15);
-          color: var(--status-success, #16a34a);
+          background: color-mix(in srgb, var(--status-success) 15%, transparent);
+          color: var(--status-success, var(--status-success));
         }
 
         .icon-error {
-          background: rgba(220, 38, 38, 0.15);
-          color: var(--status-urgent, #dc2626);
+          background: color-mix(in srgb, var(--status-urgent) 15%, transparent);
+          color: var(--status-urgent, var(--status-urgent));
         }
 
         .icon-info {
-          background: rgba(37, 99, 235, 0.15);
-          color: var(--status-info, #2563eb);
+          background: color-mix(in srgb, var(--status-info) 15%, transparent);
+          color: var(--status-info, var(--status-info));
         }
 
         .spinner {
           width: 32px;
           height: 32px;
-          border: 3px solid var(--border-default, #44403c);
-          border-top-color: var(--accent-primary, #d97706);
+          border: 3px solid var(--border-default, var(--stone-700));
+          border-top-color: var(--accent-primary, var(--accent-primary));
           border-radius: 50%;
           margin: 0 auto 1rem auto;
           animation: spin 0.7s linear infinite;

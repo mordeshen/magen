@@ -701,7 +701,7 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
           .portal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(12, 10, 9, 0.8);
+            background: color-mix(in srgb, var(--stone-950) 80%, transparent);
             z-index: 9000;
             display: flex;
             align-items: center;
@@ -711,8 +711,8 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
 
           /* === Container === */
           .portal-container {
-            background: var(--stone-900, #1c1917);
-            border: 1px solid var(--stone-700, #44403c);
+            background: var(--stone-900, var(--stone-900));
+            border: 1px solid var(--stone-700, var(--stone-700));
             border-radius: 8px;
             width: 100%;
             max-width: 640px;
@@ -720,16 +720,16 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             overflow-y: auto;
             direction: rtl;
             font-family: 'Heebo', sans-serif;
-            color: var(--stone-200, #e7e5e4);
+            color: var(--stone-200, var(--stone-200));
           }
 
           /* === Header === */
           .portal-header {
             padding: 1.25rem 1.5rem 1rem;
-            border-bottom: 1px solid var(--stone-700, #44403c);
+            border-bottom: 1px solid var(--stone-700, var(--stone-700));
             position: sticky;
             top: 0;
-            background: var(--stone-900, #1c1917);
+            background: var(--stone-900, var(--stone-900));
             z-index: 10;
           }
           .portal-header-row {
@@ -749,7 +749,7 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
           .portal-close {
             background: none;
             border: none;
-            color: var(--stone-400, #a8a29e);
+            color: var(--stone-400, var(--stone-400));
             cursor: pointer;
             padding: 0.25rem;
             display: flex;
@@ -760,11 +760,11 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
           }
           .portal-back:hover,
           .portal-close:hover {
-            color: var(--stone-200, #e7e5e4);
+            color: var(--stone-200, var(--stone-200));
           }
           .portal-back:focus-visible,
           .portal-close:focus-visible {
-            outline: 2px solid var(--copper-500, #d97706);
+            outline: 2px solid var(--copper-500, var(--accent-primary));
             outline-offset: 2px;
           }
 
@@ -779,21 +779,21 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: var(--stone-700, #44403c);
+            background: var(--stone-700, var(--stone-700));
             transition: background 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
           }
           .portal-step-dot.active {
-            background: var(--copper-500, #d97706);
+            background: var(--copper-500, var(--accent-primary));
             width: 10px;
             height: 10px;
           }
           .portal-step-dot.done {
-            background: var(--olive-600, #5a6f4a);
+            background: var(--olive-600, var(--olive-600));
           }
           .portal-step-label {
             font-size: 0.75rem;
             font-weight: 500;
-            color: var(--stone-400, #a8a29e);
+            color: var(--stone-400, var(--stone-400));
             letter-spacing: 0.06em;
             margin-inline-start: auto;
           }
@@ -825,7 +825,7 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
           .step-subtitle {
             font-weight: 600;
             font-size: 1rem;
-            color: var(--stone-300, #d6d3d1);
+            color: var(--stone-300, var(--stone-300));
             margin: 0 0 0.25rem;
           }
 
@@ -845,8 +845,8 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             flex-direction: column;
             align-items: center;
             gap: 0.5rem;
-            background: var(--stone-800, #292524);
-            border: 1px solid var(--stone-700, #44403c);
+            background: var(--stone-800, var(--stone-800));
+            border: 1px solid var(--stone-700, var(--stone-700));
             border-radius: 8px;
             padding: 1.25rem 0.75rem;
             cursor: pointer;
@@ -857,10 +857,10 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
           }
           .category-card:hover {
             transform: translateY(-2px);
-            border-color: var(--copper-500, #d97706);
+            border-color: var(--copper-500, var(--accent-primary));
           }
           .category-card:focus-visible {
-            outline: 2px solid var(--copper-500, #d97706);
+            outline: 2px solid var(--copper-500, var(--accent-primary));
             outline-offset: 2px;
           }
           .category-icon {
@@ -884,17 +884,17 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
           .field-label {
             font-size: 0.85rem;
             font-weight: 600;
-            color: var(--stone-300, #d6d3d1);
+            color: var(--stone-300, var(--stone-300));
           }
           .field-required {
-            color: var(--copper-500, #d97706);
+            color: var(--copper-500, var(--accent-primary));
           }
           .field-input {
-            background: var(--stone-800, #292524);
-            border: 1px solid var(--stone-700, #44403c);
+            background: var(--stone-800, var(--stone-800));
+            border: 1px solid var(--stone-700, var(--stone-700));
             border-radius: 6px;
             padding: 0.7rem 0.85rem;
-            color: var(--stone-200, #e7e5e4);
+            color: var(--stone-200, var(--stone-200));
             font-family: 'Heebo', sans-serif;
             font-size: 0.9rem;
             line-height: 1.5;
@@ -902,14 +902,14 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             transition: border-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
           }
           .field-input::placeholder {
-            color: var(--stone-600, #57534e);
+            color: var(--stone-600, var(--stone-600));
           }
           .field-input:focus {
             outline: none;
-            border-color: var(--copper-500, #d97706);
+            border-color: var(--copper-500, var(--accent-primary));
           }
           .field-input:focus-visible {
-            outline: 2px solid var(--copper-500, #d97706);
+            outline: 2px solid var(--copper-500, var(--accent-primary));
             outline-offset: 2px;
           }
           .field-select {
@@ -928,8 +928,8 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
 
           /* === Buttons === */
           .portal-btn-primary {
-            background: var(--copper-500, #d97706);
-            color: var(--stone-900, #1c1917);
+            background: var(--copper-500, var(--accent-primary));
+            color: var(--stone-900, var(--stone-900));
             font-family: 'Heebo', sans-serif;
             font-weight: 700;
             font-size: 0.9rem;
@@ -946,35 +946,35 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             margin-top: 0.5rem;
           }
           .portal-btn-primary:hover {
-            background: var(--copper-600, #c2410c);
+            background: var(--copper-600, var(--accent-hover));
           }
           .portal-btn-primary:disabled {
-            background: var(--stone-700, #44403c);
-            color: var(--stone-600, #57534e);
+            background: var(--stone-700, var(--stone-700));
+            color: var(--stone-600, var(--stone-600));
             cursor: not-allowed;
           }
           .portal-btn-primary:focus-visible {
-            outline: 2px solid var(--copper-500, #d97706);
+            outline: 2px solid var(--copper-500, var(--accent-primary));
             outline-offset: 2px;
           }
           .portal-btn-secondary {
             background: transparent;
-            color: var(--stone-300, #d6d3d1);
+            color: var(--stone-300, var(--stone-300));
             font-family: 'Heebo', sans-serif;
             font-weight: 600;
             font-size: 0.9rem;
             padding: 0.85em 2em;
-            border: 1px solid var(--stone-700, #44403c);
+            border: 1px solid var(--stone-700, var(--stone-700));
             border-radius: 6px;
             cursor: pointer;
             transition: border-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             width: 100%;
           }
           .portal-btn-secondary:hover {
-            border-color: var(--stone-400, #a8a29e);
+            border-color: var(--stone-400, var(--stone-400));
           }
           .portal-btn-secondary:focus-visible {
-            outline: 2px solid var(--copper-500, #d97706);
+            outline: 2px solid var(--copper-500, var(--accent-primary));
             outline-offset: 2px;
           }
           .portal-link {
@@ -988,22 +988,22 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             font-size: 0.75rem;
             font-weight: 500;
             letter-spacing: 0.04em;
-            color: var(--copper-500, #d97706);
-            background: rgba(217, 119, 6, 0.08);
+            color: var(--copper-500, var(--accent-primary));
+            background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
             padding: 0.5rem 0.75rem;
             border-radius: 4px;
-            border-inline-start: 3px solid var(--copper-500, #d97706);
+            border-inline-start: 3px solid var(--copper-500, var(--accent-primary));
           }
           .template-box {
-            background: var(--stone-800, #292524);
-            border: 1px solid var(--stone-700, #44403c);
+            background: var(--stone-800, var(--stone-800));
+            border: 1px solid var(--stone-700, var(--stone-700));
             border-radius: 8px;
             padding: 1rem;
           }
           .template-text {
             font-size: 0.9rem;
             line-height: 1.7;
-            color: var(--stone-200, #e7e5e4);
+            color: var(--stone-200, var(--stone-200));
             margin: 0 0 0.75rem;
             white-space: pre-wrap;
             word-break: break-word;
@@ -1012,7 +1012,7 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-top: 1px solid var(--stone-700, #44403c);
+            border-top: 1px solid var(--stone-700, var(--stone-700));
             padding-top: 0.6rem;
           }
           .char-counter {
@@ -1023,8 +1023,8 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
           }
           .copy-btn {
             background: transparent;
-            border: 1px solid var(--copper-500, #d97706);
-            color: var(--copper-500, #d97706);
+            border: 1px solid var(--copper-500, var(--accent-primary));
+            color: var(--copper-500, var(--accent-primary));
             font-family: 'Heebo', sans-serif;
             font-weight: 600;
             font-size: 0.8rem;
@@ -1034,7 +1034,7 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             transition: background 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
           }
           .copy-btn:hover {
-            background: rgba(217, 119, 6, 0.12);
+            background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
           }
 
           /* === Guided Portal Steps === */
@@ -1048,13 +1048,13 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             align-items: flex-start;
             gap: 0.75rem;
             padding: 0.75rem 1rem;
-            background: var(--stone-800, #292524);
-            border: 1px solid var(--stone-700, #44403c);
+            background: var(--stone-800, var(--stone-800));
+            border: 1px solid var(--stone-700, var(--stone-700));
             border-radius: 8px;
           }
           .guided-step-done {
-            border-color: rgba(22, 163, 74, 0.3);
-            background: rgba(22, 163, 74, 0.06);
+            border-color: color-mix(in srgb, var(--status-success) 30%, transparent);
+            background: color-mix(in srgb, var(--status-success) 6%, transparent);
           }
           .guided-num {
             flex-shrink: 0;
@@ -1063,14 +1063,14 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--copper-500, #d97706);
-            color: var(--stone-900, #1c1917);
+            background: var(--copper-500, var(--accent-primary));
+            color: var(--stone-900, var(--stone-900));
             font-weight: 700;
             font-size: 0.8rem;
             border-radius: 50%;
           }
           .guided-step-done .guided-num {
-            background: var(--status-success, #16a34a);
+            background: var(--status-success, var(--status-success));
             color: white;
           }
           .guided-text {
@@ -1081,24 +1081,24 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
           }
           .guided-text strong {
             font-size: 0.9rem;
-            color: var(--stone-200, #e7e5e4);
+            color: var(--stone-200, var(--stone-200));
             line-height: 1.4;
           }
           .guided-hint {
             font-size: 0.78rem;
-            color: var(--stone-400, #a8a29e);
+            color: var(--stone-400, var(--stone-400));
             line-height: 1.4;
           }
           .guided-reassure {
             text-align: center;
             font-size: 0.82rem;
-            color: var(--stone-400, #a8a29e);
+            color: var(--stone-400, var(--stone-400));
             margin: 0;
           }
           .copy-again-btn {
             background: transparent;
-            border: 1px solid var(--copper-500, #d97706);
-            color: var(--copper-500, #d97706);
+            border: 1px solid var(--copper-500, var(--accent-primary));
+            color: var(--copper-500, var(--accent-primary));
             font-family: 'Heebo', sans-serif;
             font-weight: 600;
             font-size: 0.75rem;
@@ -1117,7 +1117,7 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
           .docs-title {
             font-size: 0.85rem;
             font-weight: 700;
-            color: var(--stone-300, #d6d3d1);
+            color: var(--stone-300, var(--stone-300));
             margin: 0;
           }
           .doc-item {
@@ -1125,12 +1125,12 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             align-items: center;
             gap: 0.6rem;
             font-size: 0.85rem;
-            color: var(--stone-300, #d6d3d1);
+            color: var(--stone-300, var(--stone-300));
             cursor: pointer;
             padding: 0.35rem 0;
           }
           .doc-item input[type="checkbox"] {
-            accent-color: var(--copper-500, #d97706);
+            accent-color: var(--copper-500, var(--accent-primary));
             width: 16px;
             height: 16px;
             flex-shrink: 0;
@@ -1141,19 +1141,19 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             letter-spacing: 0.06em;
             padding: 0.15em 0.45em;
             border-radius: 3px;
-            background: rgba(220, 38, 38, 0.15);
-            color: var(--status-urgent, #dc2626);
+            background: color-mix(in srgb, var(--status-urgent) 15%, transparent);
+            color: var(--status-urgent, var(--status-urgent));
             margin-inline-start: auto;
           }
           .doc-badge-optional {
-            background: rgba(37, 99, 235, 0.12);
-            color: var(--status-info, #2563eb);
+            background: color-mix(in srgb, var(--status-info) 12%, transparent);
+            color: var(--status-info, var(--status-info));
           }
 
           /* === Tips === */
           .tips-section {
-            background: rgba(90, 111, 74, 0.1);
-            border: 1px solid rgba(90, 111, 74, 0.25);
+            background: color-mix(in srgb, var(--accent-secondary) 10%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent-secondary) 25%, transparent);
             border-radius: 6px;
             padding: 0.75rem 1rem;
             display: flex;
@@ -1163,7 +1163,7 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
           .tip-item {
             font-size: 0.82rem;
             line-height: 1.5;
-            color: var(--olive-400, #8fa677);
+            color: var(--olive-400, var(--olive-400));
             margin: 0;
             padding-inline-start: 0.75rem;
             position: relative;
@@ -1176,7 +1176,7 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             width: 4px;
             height: 4px;
             border-radius: 50%;
-            background: var(--olive-600, #5a6f4a);
+            background: var(--olive-600, var(--olive-600));
           }
 
           /* === Step 4: Post-submission === */
@@ -1189,30 +1189,30 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             font-size: clamp(1.5rem, 3vw, 2rem);
             line-height: 1.1;
             letter-spacing: -0.03em;
-            color: var(--stone-50, #fafaf9);
+            color: var(--stone-50, var(--stone-50));
             margin: 0 0 0.35rem;
           }
           .success-subtitle {
             font-size: 0.9rem;
-            color: var(--stone-400, #a8a29e);
+            color: var(--stone-400, var(--stone-400));
             margin: 0;
           }
           .ref-saved-msg {
             text-align: center;
             padding: 0.75rem;
-            background: rgba(22, 163, 74, 0.1);
-            border: 1px solid rgba(22, 163, 74, 0.25);
+            background: color-mix(in srgb, var(--status-success) 10%, transparent);
+            border: 1px solid color-mix(in srgb, var(--status-success) 25%, transparent);
             border-radius: 6px;
           }
           .ref-saved-msg p {
-            color: var(--status-success, #16a34a);
+            color: var(--status-success, var(--status-success));
             font-size: 0.85rem;
             font-weight: 600;
             margin: 0;
           }
           .post-tips {
-            background: var(--stone-800, #292524);
-            border: 1px solid var(--stone-700, #44403c);
+            background: var(--stone-800, var(--stone-800));
+            border: 1px solid var(--stone-700, var(--stone-700));
             border-radius: 8px;
             padding: 1rem;
             display: flex;
@@ -1222,13 +1222,13 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
           .post-tip-title {
             font-size: 0.85rem;
             font-weight: 700;
-            color: var(--stone-300, #d6d3d1);
+            color: var(--stone-300, var(--stone-300));
             margin: 0;
           }
           .post-tip-item {
             font-size: 0.82rem;
             line-height: 1.5;
-            color: var(--stone-400, #a8a29e);
+            color: var(--stone-400, var(--stone-400));
             margin: 0;
             padding-inline-start: 0.75rem;
             position: relative;
@@ -1241,7 +1241,7 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             width: 4px;
             height: 4px;
             border-radius: 50%;
-            background: var(--stone-600, #57534e);
+            background: var(--stone-600, var(--stone-600));
           }
 
           /* === Scrollbar === */
@@ -1252,7 +1252,7 @@ export default function PortalAgent({ onClose, legalCase, onSaveReference }) {
             background: transparent;
           }
           .portal-container::-webkit-scrollbar-thumb {
-            background: var(--stone-700, #44403c);
+            background: var(--stone-700, var(--stone-700));
             border-radius: 3px;
           }
         `}</style>

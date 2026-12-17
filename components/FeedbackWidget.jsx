@@ -64,10 +64,10 @@ export default function FeedbackWidget({ chatLogId, onClose }) {
             margin: 12px auto;
             max-width: 420px;
             padding: 14px 20px;
-            background: rgba(22, 163, 74, 0.08);
-            border: 1px solid rgba(22, 163, 74, 0.4);
+            background: color-mix(in srgb, var(--status-success) 8%, transparent);
+            border: 1px solid color-mix(in srgb, var(--status-success) 40%, transparent);
             border-radius: 8px;
-            color: #d6d3d1;
+            color: var(--stone-300);
             font-family: Heebo, sans-serif;
             font-size: 14px;
             text-align: center;
@@ -144,8 +144,8 @@ export default function FeedbackWidget({ chatLogId, onClose }) {
           margin: 12px auto 8px;
           max-width: 460px;
           padding: 12px 16px;
-          background: rgba(217, 119, 6, 0.06);
-          border: 1px solid rgba(217, 119, 6, 0.35);
+          background: color-mix(in srgb, var(--accent-primary) 6%, transparent);
+          border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
           border-radius: 8px;
           font-family: Heebo, sans-serif;
         }
@@ -156,7 +156,7 @@ export default function FeedbackWidget({ chatLogId, onClose }) {
         }
         .feedback-q {
           font-size: 13px;
-          color: #d6d3d1;
+          color: var(--stone-300);
           flex: 1;
         }
         .feedback-stars {
@@ -168,13 +168,13 @@ export default function FeedbackWidget({ chatLogId, onClose }) {
           border: none;
           cursor: pointer;
           font-size: 22px;
-          color: #44403c;
+          color: var(--stone-700);
           padding: 0 2px;
           transition: color 0.15s ease, transform 0.1s ease;
           line-height: 1;
         }
         .feedback-star.active {
-          color: #d97706;
+          color: var(--accent-primary);
         }
         .feedback-star:hover {
           transform: scale(1.1);
@@ -182,13 +182,13 @@ export default function FeedbackWidget({ chatLogId, onClose }) {
         .feedback-close {
           background: none;
           border: none;
-          color: #57534e;
+          color: var(--stone-600);
           font-size: 14px;
           cursor: pointer;
           padding: 4px;
         }
         .feedback-close:hover {
-          color: #d6d3d1;
+          color: var(--stone-300);
         }
         .feedback-comment-row {
           display: flex;
@@ -199,22 +199,22 @@ export default function FeedbackWidget({ chatLogId, onClose }) {
           flex: 1;
           padding: 8px 12px;
           background: rgba(0, 0, 0, 0.3);
-          border: 1px solid #44403c;
+          border: 1px solid var(--stone-700);
           border-radius: 6px;
-          color: #e7e5e4;
+          color: var(--stone-200);
           font-family: Heebo, sans-serif;
           font-size: 13px;
         }
         .feedback-comment:focus {
           outline: none;
-          border-color: #d97706;
+          border-color: var(--accent-primary);
         }
         .feedback-submit {
           padding: 8px 16px;
-          background: #d97706;
+          background: var(--accent-primary);
           border: none;
           border-radius: 6px;
-          color: #0c0a09;
+          color:var(--text-on-accent);
           font-family: Heebo, sans-serif;
           font-weight: 700;
           font-size: 13px;
@@ -222,7 +222,7 @@ export default function FeedbackWidget({ chatLogId, onClose }) {
           transition: background 0.15s ease;
         }
         .feedback-submit:hover:not(:disabled) {
-          background: #c2410c;
+          background: var(--accent-hover);
         }
         .feedback-submit:disabled {
           opacity: 0.5;

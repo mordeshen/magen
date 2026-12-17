@@ -19,6 +19,10 @@ function applyPrefs(prefs) {
   root.style.setProperty("--a11y-font-scale", `${scale}%`);
   root.style.fontSize = `${scale}%`;
 
+  // Theme (auto = follow system)
+  if (prefs.theme === "light" || prefs.theme === "dark") root.setAttribute("data-theme", prefs.theme);
+  else root.removeAttribute("data-theme");
+
   // High contrast
   root.classList.toggle("a11y-high-contrast", !!prefs.highContrast);
 
@@ -34,7 +38,7 @@ function applyPrefs(prefs) {
 
 export default function AccessibilityWidget() {
   const [open, setOpen] = useState(false);
-  const [prefs, setPrefs] = useState({ fontSize: 100, highContrast: false, reduceMotion: false, largeCursor: false, highlightLinks: false });
+  const [prefs, setPrefs] = useState({ fontSize: 100, theme: "auto", highContrast: false, reduceMotion: false, largeCursor: false, highlightLinks: false });
 
   useEffect(() => {
     const saved = loadPrefs();
@@ -50,7 +54,7 @@ export default function AccessibilityWidget() {
   }
 
   function reset() {
-    const defaults = { fontSize: 100, highContrast: false, reduceMotion: false, largeCursor: false, highlightLinks: false };
+    const defaults = { fontSize: 100, theme: "auto", highContrast: false, reduceMotion: false, largeCursor: false, highlightLinks: false };
     setPrefs(defaults);
     savePrefs(defaults);
     applyPrefs(defaults);
@@ -87,6 +91,15 @@ export default function AccessibilityWidget() {
             </div>
           </div>
 
+          <div className="a11y-option">
+            <span id="a11y-theme-label">מראה</span>
+            <div className="a11y-seg" role="radiogroup" aria-labelledby="a11y-theme-label">
+              {[["auto","אוטומטי"],["light","בהיר"],["dark","כהה"]].map(([v,l]) => (
+                <button key={v} role="radio" aria-checked={prefs.theme===v} className={prefs.theme===v ? "on" : ""} onClick={() => update("theme", v)}>{l}</button>
+              ))}
+            </div>
+          </div>
+
           <label className="a11y-option a11y-toggle-row">
             <span>ניגודיות גבוהה</span>
             <input type="checkbox" checked={prefs.highContrast} onChange={e => update("highContrast", e.target.checked)} />
@@ -119,17 +132,17 @@ export default function AccessibilityWidget() {
           z-index: 901;
           width: 40px; height: 40px;
           border-radius: 50%;
-          background: var(--stone-800, #292524);
-          border: 1px solid var(--stone-600, #57534e);
-          color: var(--copper-400, #e09f3e);
+          background: var(--stone-800, var(--stone-800));
+          border: 1px solid var(--stone-600, var(--stone-600));
+          color: var(--copper-400, var(--copper-400));
           cursor: pointer;
           display: flex; align-items: center; justify-content: center;
           transition: background 0.15s ease, border-color 0.15s ease;
           box-shadow: 0 2px 8px rgba(0,0,0,0.35);
         }
         .a11y-toggle:hover {
-          background: var(--stone-700, #44403c);
-          border-color: var(--copper-500, #d97706);
+          background: var(--stone-700, var(--stone-700));
+          border-color: var(--copper-500, var(--accent-primary));
         }
         .a11y-toggle:focus-visible { outline: 3px solid var(--copper-500); outline-offset: 2px; }
         @media (max-width: 480px) {
@@ -147,19 +160,19 @@ export default function AccessibilityWidget() {
           inset-inline-start: clamp(1rem, 4vw, 1.5rem);
           z-index: 9999;
           width: 280px;
-          background: var(--stone-900, #1c1917);
-          border: 1px solid var(--stone-700, #44403c);
+          background: var(--stone-900, var(--stone-900));
+          border: 1px solid var(--stone-700, var(--stone-700));
           border-radius: 12px;
           padding: 16px;
           box-shadow: 0 8px 32px rgba(0,0,0,0.5);
           font-family: 'Heebo', sans-serif;
-          color: var(--text-primary, #e7e5e4);
+          color: var(--text-primary, var(--stone-200));
         }
 
         .a11y-header {
           display: flex; justify-content: space-between; align-items: center;
           margin-bottom: 14px; padding-bottom: 10px;
-          border-bottom: 1px solid var(--stone-700, #44403c);
+          border-bottom: 1px solid var(--stone-700, var(--stone-700));
         }
         .a11y-header h3 { margin: 0; font-size: 16px; font-weight: 700; }
         .a11y-close {
@@ -174,10 +187,18 @@ export default function AccessibilityWidget() {
         }
         .a11y-toggle-row { cursor: pointer; }
         .a11y-toggle-row input[type="checkbox"] {
-          width: 18px; height: 18px; accent-color: var(--copper-500, #d97706);
+          width: 18px; height: 18px; accent-color: var(--copper-500, var(--accent-primary));
           cursor: pointer;
         }
 
+        .a11y-seg { display: flex; gap: 4px; background: var(--surface-deep); border: 1px solid var(--border-default); border-radius: 999px; padding: 3px; }
+        .a11y-seg button {
+          min-height: 32px; padding: 4px 12px; border-radius: 999px; border: none; background: transparent;
+          color: var(--text-secondary); font-family: 'Heebo', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer;
+          transition: background 0.15s ease, color 0.15s ease;
+        }
+        .a11y-seg button:hover { color: var(--text-primary); }
+        .a11y-seg button.on { background: var(--accent-primary); color: var(--text-on-accent); }
         .a11y-font-controls {
           display: flex; align-items: center; gap: 8px;
         }
@@ -206,7 +227,19 @@ export default function AccessibilityWidget() {
 
       <style jsx global>{`
         /* High contrast mode */
-        .a11y-high-contrast { --text-primary: #ffffff !important; --text-secondary: #d6d3d1 !important; --bg-primary: #000000 !important; --stone-900: #000000 !important; --stone-800: #111111 !important; --border-default: #666 !important; }
+        .a11y-high-contrast {
+          --bg-primary:#000000 !important; --bg-elevated:#000000 !important; --bg-surface:#111111 !important;
+          --surface-deep:#000000 !important; --surface-card:#000000 !important; --surface-input:#000000 !important; --surface-hover:#1a1a1a !important;
+          --stone-950:#000000 !important; --stone-900:#000000 !important; --stone-800:#111111 !important; --stone-700:#8a8a8a !important;
+          --text-primary:#ffffff !important; --text-secondary:#f2f2f2 !important; --text-muted:#e0e0e0 !important;
+          --stone-400:#f2f2f2 !important; --stone-300:#ffffff !important; --stone-200:#ffffff !important; --stone-50:#ffffff !important;
+          --border-default:#9a9a9a !important; --border-subtle:#6a6a6a !important; --border-accent:#ffd60a !important;
+          --accent-primary:#ffd60a !important; --accent-hover:#ffe45c !important; --copper-500:#ffd60a !important; --copper-600:#ffd60a !important; --copper-400:#ffe45c !important;
+          --link-color:#7cc4ff !important; --link-hover:#b3dcff !important; --focus-ring:#ffd60a !important; --text-on-accent:#000000 !important;
+          --status-success:#7cff9a !important; --status-urgent:#ff7a7a !important; --status-info:#7cc4ff !important; --overlay-ink:#ffffff !important;
+          --shadow-sm:none !important; --shadow-md:none !important; --shadow-lg:none !important;
+        }
+        .a11y-high-contrast .card, .a11y-high-contrast .ev-card, .a11y-high-contrast .update-card { border-width: 2px !important; }
         .a11y-high-contrast .bubble { border-width: 2px !important; }
 
         /* Reduce motion */
@@ -218,7 +251,7 @@ export default function AccessibilityWidget() {
 
         /* Highlight links */
         .a11y-highlight-links a { text-decoration: underline !important; text-underline-offset: 3px; }
-        .a11y-highlight-links a:focus-visible, .a11y-highlight-links button:focus-visible { outline: 3px solid #d97706 !important; outline-offset: 2px !important; }
+        .a11y-highlight-links a:focus-visible, .a11y-highlight-links button:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-offset: 3px !important; }
       `}</style>
     </>
   );

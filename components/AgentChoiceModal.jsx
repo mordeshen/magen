@@ -218,27 +218,27 @@ export default function AgentChoiceModal({ onClose, onChooseAgent, onChooseGuide
 const styles = `
   .acm-overlay {
     position: fixed; inset: 0; z-index: 9999;
-    background: rgba(12,10,9,0.85);
+    background: color-mix(in srgb, var(--stone-950) 85%, transparent);
     display: flex; align-items: center; justify-content: center;
     padding: 20px;
     font-family: 'Heebo', sans-serif;
   }
   .acm-container {
-    background: var(--stone-900, #1c1917);
-    border: 1px solid var(--stone-700, #44403c);
+    background: var(--stone-900, var(--stone-900));
+    border: 1px solid var(--stone-700, var(--stone-700));
     border-radius: 16px;
     width: 100%; max-width: 520px;
     max-height: 90vh; overflow-y: auto;
-    color: var(--text-primary, #e7e5e4);
+    color: var(--text-primary, var(--stone-200));
   }
   .acm-header {
     display: flex; align-items: center; gap: 10px;
     padding: 16px 20px;
-    border-bottom: 1px solid var(--stone-700, #44403c);
+    border-bottom: 1px solid var(--stone-700, var(--stone-700));
   }
   .acm-header h3 { margin: 0; font-size: 16px; font-weight: 700; flex: 1; }
   .acm-close, .acm-back {
-    background: none; border: none; color: var(--stone-400, #a8a29e);
+    background: none; border: none; color: var(--stone-400, var(--stone-400));
     font-size: 18px; cursor: pointer; padding: 4px 8px;
   }
   .acm-close:hover, .acm-back:hover { color: var(--text-primary); }
@@ -247,13 +247,13 @@ const styles = `
   .acm-task {
     display: flex; flex-direction: column; gap: 2px;
     padding: 12px 16px; border-radius: 10px;
-    border: 1px solid var(--stone-700, #44403c);
-    background: var(--stone-800, #292524);
+    border: 1px solid var(--stone-700, var(--stone-700));
+    background: var(--stone-800, var(--stone-800));
     cursor: pointer; text-align: right;
     font-family: 'Heebo', sans-serif;
     transition: border-color 0.15s;
   }
-  .acm-task:hover { border-color: var(--copper-500, #d97706); }
+  .acm-task:hover { border-color: var(--copper-500, var(--accent-primary)); }
   .acm-task-label { font-size: 14px; font-weight: 700; color: var(--text-primary); }
   .acm-task-desc { font-size: 12px; color: var(--stone-400); }
 
@@ -262,14 +262,14 @@ const styles = `
 
   .acm-choice {
     display: flex; gap: 14px; padding: 16px;
-    border-radius: 12px; border: 1px solid var(--stone-700, #44403c);
-    background: var(--stone-800, #292524);
+    border-radius: 12px; border: 1px solid var(--stone-700, var(--stone-700));
+    background: var(--stone-800, var(--stone-800));
     cursor: pointer; text-align: right; width: 100%;
     font-family: 'Heebo', sans-serif;
     margin-bottom: 10px; transition: border-color 0.15s;
     align-items: flex-start;
   }
-  .acm-choice:hover { border-color: var(--copper-500, #d97706); }
+  .acm-choice:hover { border-color: var(--copper-500, var(--accent-primary)); }
   .acm-choice-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
   .acm-choice-content { flex: 1; }
   .acm-choice-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
@@ -278,7 +278,7 @@ const styles = `
     display: inline-block; margin-top: 8px;
     font-size: 10px; font-weight: 700;
     padding: 2px 8px; border-radius: 6px;
-    background: rgba(217,119,6,0.1); color: var(--copper-400, #e09f3e);
+    background: color-mix(in srgb, var(--accent-primary) 10%, transparent); color: var(--copper-400, var(--copper-400));
   }
 
   .acm-steps { padding: 20px; }
@@ -286,19 +286,19 @@ const styles = `
   .acm-step {
     display: flex; gap: 10px; align-items: flex-start;
     padding: 10px 12px; border-radius: 8px;
-    background: rgba(255,255,255,0.03);
-    border-inline-start: 3px solid var(--copper-500, #d97706);
+    background: color-mix(in srgb, var(--overlay-ink) 3%, transparent);
+    border-inline-start: 3px solid var(--copper-500, var(--accent-primary));
   }
   .acm-step-num {
     width: 22px; height: 22px; border-radius: 50%;
-    background: var(--copper-500, #d97706); color: var(--stone-950, #0c0a09);
+    background: var(--copper-500, var(--accent-primary)); color: var(--stone-950, var(--stone-950));
     display: flex; align-items: center; justify-content: center;
     font-size: 11px; font-weight: 800; flex-shrink: 0;
   }
   .acm-step-text { font-size: 13px; line-height: 1.6; }
 
   .acm-docs {
-    background: rgba(255,255,255,0.03); border-radius: 8px;
+    background: color-mix(in srgb, var(--overlay-ink) 3%, transparent); border-radius: 8px;
     padding: 12px; margin-bottom: 12px;
   }
   .acm-docs-title { font-size: 12px; font-weight: 700; color: var(--copper-400); margin-bottom: 6px; }
@@ -311,10 +311,10 @@ const styles = `
   }
 
   .acm-tip {
-    font-size: 12px; color: #5a6f4a; line-height: 1.6;
-    background: rgba(90,111,74,0.1); border-radius: 8px;
+    font-size: 12px; color: var(--olive-600); line-height: 1.6;
+    background: color-mix(in srgb, var(--accent-secondary) 10%, transparent); border-radius: 8px;
     padding: 10px 12px; margin-bottom: 12px;
-    border-inline-start: 3px solid #5a6f4a;
+    border-inline-start: 3px solid var(--olive-600);
   }
 
   .acm-btn {
@@ -327,12 +327,12 @@ const styles = `
     transition: background 0.15s;
   }
   .acm-btn-primary {
-    background: var(--copper-500, #d97706);
-    color: var(--stone-950, #0c0a09);
+    background: var(--copper-500, var(--accent-primary));
+    color: var(--stone-950, var(--stone-950));
   }
-  .acm-btn-primary:hover { background: var(--copper-600, #b45309); }
+  .acm-btn-primary:hover { background: var(--copper-600, var(--status-warning)); }
   .acm-btn-secondary {
-    background: var(--stone-800, #292524);
+    background: var(--stone-800, var(--stone-800));
     color: var(--stone-300);
     border: 1px solid var(--stone-700);
   }

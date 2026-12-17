@@ -127,37 +127,37 @@ export default function WalkthroughTour({ onComplete }) {
       <style jsx>{`
         .wt-overlay {
           position: fixed; inset: 0; z-index: 10001;
-          background: rgba(12,10,9,0.7);
+          background: color-mix(in srgb, var(--stone-950) 70%, transparent);
           font-family: 'Heebo', sans-serif;
         }
         .wt-highlight {
           position: fixed; border-radius: 10px;
-          box-shadow: 0 0 0 9999px rgba(12,10,9,0.7);
-          border: 2px solid var(--copper-500, #d97706);
+          box-shadow: 0 0 0 9999px color-mix(in srgb, var(--stone-950) 70%, transparent);
+          border: 2px solid var(--copper-500, var(--accent-primary));
           z-index: 10002; pointer-events: none;
           transition: all 0.3s ease;
         }
         .wt-tooltip {
           position: fixed; z-index: 10003;
           width: 320px; padding: 18px 20px;
-          background: var(--stone-900, #1c1917);
-          border: 1px solid var(--stone-700, #44403c);
+          background: var(--stone-900, var(--stone-900));
+          border: 1px solid var(--stone-700, var(--stone-700));
           border-radius: 12px;
-          color: var(--text-primary, #e7e5e4);
+          color: var(--text-primary, var(--stone-200));
           box-shadow: 0 8px 32px rgba(0,0,0,0.4);
         }
         .wt-arrow {
           position: absolute; width: 12px; height: 12px;
-          background: var(--stone-900, #1c1917);
+          background: var(--stone-900, var(--stone-900));
           border-right: 1px solid var(--stone-700);
           border-bottom: 1px solid var(--stone-700);
         }
         .wt-title {
           font-size: 16px; font-weight: 800; margin-bottom: 6px;
-          color: var(--copper-400, #e09f3e);
+          color: var(--copper-400, var(--copper-400));
         }
         .wt-body {
-          font-size: 13px; line-height: 1.7; color: var(--stone-300, #d6d3d1);
+          font-size: 13px; line-height: 1.7; color: var(--stone-300, var(--stone-300));
         }
         .wt-footer {
           display: flex; justify-content: space-between; align-items: center;
@@ -173,12 +173,12 @@ export default function WalkthroughTour({ onComplete }) {
         }
         .wt-skip:hover { color: var(--stone-300); }
         .wt-next {
-          background: var(--copper-500, #d97706); color: var(--stone-950);
+          background: var(--copper-500, var(--accent-primary)); color:var(--text-on-accent);
           border: none; border-radius: 8px; padding: 6px 18px;
           font-size: 13px; font-weight: 700; cursor: pointer;
           font-family: 'Heebo'; transition: background 0.15s;
         }
-        .wt-next:hover { background: var(--copper-600, #b45309); }
+        .wt-next:hover { background: var(--copper-600, var(--status-warning)); }
         @media (prefers-reduced-motion: reduce) {
           .wt-highlight { transition: none; }
         }

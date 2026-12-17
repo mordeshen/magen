@@ -87,8 +87,8 @@ export default function WhatsAppButton() {
               <div className="wa-modal__body">
                 <div className="wa-modal__check">
                   <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="16" cy="16" r="16" fill="rgba(22,163,74,0.15)" />
-                    <path d="M10 16.5l4 4 8-8" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle cx="16" cy="16" r="16" fill="color-mix(in srgb, var(--status-success) 15%, transparent)" />
+                    <path d="M10 16.5l4 4 8-8" stroke="var(--status-success)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
                 <h3 className="wa-modal__title">החשבון שלך מחובר!</h3>
@@ -152,13 +152,13 @@ export default function WhatsAppButton() {
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 4px 16px rgba(37, 211, 102, 0.25), 0 2px 4px rgba(0,0,0,0.3);
+          box-shadow: 0 4px 16px color-mix(in srgb, var(--status-success) 25%, transparent), 0 2px 4px rgba(0,0,0,0.3);
           transition: transform var(--duration-fast) var(--ease-out-quad),
                       box-shadow var(--duration-fast) var(--ease-out-quad);
         }
         .wa-fab:hover {
           transform: translateY(-2px);
-          box-shadow: 0 6px 24px rgba(37, 211, 102, 0.35), 0 2px 6px rgba(0,0,0,0.3);
+          box-shadow: 0 6px 24px color-mix(in srgb, var(--status-success) 35%, transparent), 0 2px 6px rgba(0,0,0,0.3);
         }
         .wa-fab:focus-visible {
           outline: 2px solid var(--copper-500);
@@ -183,9 +183,9 @@ export default function WhatsAppButton() {
           animation: waPulse 2s var(--ease-out-expo) 0.5s 2;
         }
         @keyframes waPulse {
-          0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
-          70%  { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
-          100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+          0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-success) 50%, transparent); }
+          70%  { box-shadow: 0 0 0 14px color-mix(in srgb, var(--status-success) 0%, transparent); }
+          100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-success) 0%, transparent); }
         }
 
         /* ─── Overlay ─── */
@@ -324,7 +324,7 @@ export default function WhatsAppButton() {
         /* WhatsApp green CTA */
         .wa-modal__btn--wa {
           background: #25D366;
-          color: #fff;
+          color:var(--text-on-accent);
           border: none;
           font-size: 1rem;
           padding: 1em 2em;

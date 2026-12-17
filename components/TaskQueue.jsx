@@ -4,9 +4,9 @@ import { useUser } from "../lib/UserContext";
 const LOCAL_TASKS_KEY = "magen_task_queue";
 
 const STATUS_MAP = {
-  pending: { label: "ממתין", color: "var(--copper-400)", bg: "rgba(244,162,78,.12)" },
-  in_progress: { label: "בתהליך", color: "var(--status-info)", bg: "rgba(96,165,250,.12)" },
-  completed: { label: "הושלם", color: "var(--status-success)", bg: "rgba(78,203,138,.12)" },
+  pending: { label: "ממתין", color: "var(--copper-400)", bg: "color-mix(in srgb, var(--accent-primary) 12%, transparent)" },
+  in_progress: { label: "בתהליך", color: "var(--status-info)", bg: "color-mix(in srgb, var(--status-info) 12%, transparent)" },
+  completed: { label: "הושלם", color: "var(--status-success)", bg: "color-mix(in srgb, var(--status-success) 12%, transparent)" },
 };
 
 function loadLocalTasks() {
@@ -158,7 +158,7 @@ export default function TaskQueue({ tasks, onUpdateTasks, collapsed, onToggleCol
         .tq-toggle-icon { font-size: 10px; }
         .tq-badge-count {
           background: var(--copper-500);
-          color: var(--stone-950);
+          color:var(--text-on-accent);
           font-size: 11px;
           font-weight: 700;
           border-radius: 10px;
@@ -257,7 +257,7 @@ export default function TaskQueue({ tasks, onUpdateTasks, collapsed, onToggleCol
           font-family: 'Heebo', sans-serif;
           font-size: 11px;
           font-weight: 600;
-          color: var(--stone-950);
+          color:var(--text-on-accent);
           background: var(--copper-500);
           border: none;
           border-radius: 4px;
@@ -281,7 +281,7 @@ export default function TaskQueue({ tasks, onUpdateTasks, collapsed, onToggleCol
           cursor: pointer;
         }
         .tq-status-btn:hover { background: var(--stone-600); }
-        .tq-done-btn:hover { background: var(--status-success); color: var(--stone-950); }
+        .tq-done-btn:hover { background: var(--status-success); color:var(--text-on-accent); }
         .tq-completed-section {
           margin-top: 12px;
           border-top: 1px solid var(--stone-800);

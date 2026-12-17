@@ -242,23 +242,23 @@ export default function PricingPage() {
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-          --stone-950: #0c0a09;
-          --stone-900: #1c1917;
-          --stone-800: #292524;
-          --stone-700: #44403c;
-          --stone-600: #57534e;
-          --stone-400: #a8a29e;
-          --stone-300: #d6d3d1;
-          --stone-200: #e7e5e4;
-          --stone-50:  #fafaf9;
-          --copper-600: #c2410c;
-          --copper-500: #d97706;
-          --copper-400: #e09f3e;
-          --copper-100: #fef3c7;
-          --status-success: #16a34a;
-          --olive-700: #4a5c3e;
+          --stone-950: var(--stone-950);
+          --stone-900: var(--stone-900);
+          --stone-800: var(--stone-800);
+          --stone-700: var(--stone-700);
+          --stone-600: var(--stone-600);
+          --stone-400: var(--stone-400);
+          --stone-300: var(--stone-300);
+          --stone-200: var(--stone-200);
+          --stone-50:  var(--stone-50);
+          --copper-600: var(--accent-hover);
+          --copper-500: var(--accent-primary);
+          --copper-400: var(--copper-400);
+          --copper-100: var(--copper-100);
+          --status-success: var(--status-success);
+          --olive-700: var(--olive-700);
           --border-default: var(--stone-700);
-          --border-subtle: rgba(68, 64, 60, 0.5);
+          --border-subtle: color-mix(in srgb, var(--stone-700) 50%, transparent);
           --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
           --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
           --duration-fast: 0.15s;
@@ -428,7 +428,7 @@ export default function PricingPage() {
         }
         .p-card-featured {
           border-color: var(--copper-500);
-          background: linear-gradient(180deg, var(--stone-900) 0%, rgba(217,119,6,0.04) 100%);
+          background: linear-gradient(180deg, var(--stone-900) 0%, color-mix(in srgb, var(--accent-primary) 4%, transparent) 100%);
         }
         .p-card-featured:hover {
           border-color: var(--copper-400);
@@ -443,7 +443,7 @@ export default function PricingPage() {
           inset-inline-start: 50%;
           transform: translateX(50%);
           background: var(--copper-500);
-          color: var(--stone-950);
+          color:var(--text-on-accent);
           font-size: 0.7rem;
           font-weight: 700;
           letter-spacing: 0.04em;
@@ -526,7 +526,7 @@ export default function PricingPage() {
         }
         .p-btn-primary {
           background: var(--copper-500);
-          color: var(--stone-950);
+          color:var(--text-on-accent);
           border: none;
         }
         .p-btn-primary:hover { background: var(--copper-600); }
@@ -654,7 +654,7 @@ export default function PricingPage() {
         .checkout-overlay {
           position: fixed;
           inset: 0;
-          background: rgba(12, 10, 9, 0.85);
+          background: color-mix(in srgb, var(--stone-950) 85%, transparent);
           z-index: 9999;
           display: flex;
           align-items: center;

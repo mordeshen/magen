@@ -425,20 +425,20 @@ export default function BrowserAgentView({ onClose, initialTask }) {
       <style jsx>{`
         .ba-container {
           position: fixed; inset: 0; z-index: 10000;
-          background: var(--stone-950, #0c0a09);
+          background: var(--stone-950, var(--stone-950));
           display: flex; flex-direction: column;
           font-family: 'Heebo', sans-serif;
-          color: var(--text-primary, #e7e5e4);
+          color: var(--text-primary, var(--stone-200));
         }
         .ba-header {
           display: flex; align-items: center; gap: 12px;
           padding: 12px 20px;
-          background: var(--stone-900, #1c1917);
-          border-bottom: 1px solid var(--stone-700, #44403c);
+          background: var(--stone-900, var(--stone-900));
+          border-bottom: 1px solid var(--stone-700, var(--stone-700));
         }
         .ba-header h3 { margin: 0; font-size: 16px; font-weight: 700; flex: 1; }
         .ba-status {
-          font-size: 13px; color: var(--copper-400, #e09f3e);
+          font-size: 13px; color: var(--copper-400, var(--copper-400));
           font-weight: 600;
         }
         .ba-close {
@@ -500,7 +500,7 @@ export default function BrowserAgentView({ onClose, initialTask }) {
         .ba-loading-overlay {
           position: absolute; top: 0; left: 0; right: 0;
           display: flex; align-items: center; gap: 10px;
-          padding: 8px 16px; background: rgba(12,10,9,0.85);
+          padding: 8px 16px; background: color-mix(in srgb, var(--stone-950) 85%, transparent);
           font-family: 'Heebo', sans-serif; font-size: 13px;
           color: var(--copper-400); z-index: 2;
         }
@@ -554,12 +554,12 @@ export default function BrowserAgentView({ onClose, initialTask }) {
           font-family: 'Heebo', sans-serif;
           transition: all 0.15s ease; position: relative;
         }
-        .ba-suggestion:hover { border-color: var(--copper-500); background: rgba(217,119,6,.06); }
+        .ba-suggestion:hover { border-color: var(--copper-500); background: color-mix(in srgb, var(--accent-primary) 6%, transparent); }
         .ba-suggestion-title { font-size: 12px; font-weight: 600; color: var(--stone-200); }
         .ba-suggestion-desc { font-size: 10px; color: var(--stone-400); }
         .ba-suggestion-badge {
           position: absolute; top: -4px; inset-inline-start: -4px;
-          font-size: 9px; font-weight: 700; color: var(--stone-950);
+          font-size: 9px; font-weight: 700; color:var(--text-on-accent);
           background: var(--stone-500); padding: 1px 5px; border-radius: 3px;
         }
 
@@ -572,8 +572,8 @@ export default function BrowserAgentView({ onClose, initialTask }) {
           max-width: 90%;
         }
         .ba-msg-agent { background: var(--stone-800); align-self: flex-start; border-inline-start: 2px solid var(--copper-500); }
-        .ba-msg-user { background: rgba(217,119,6,.1); align-self: flex-end; border-inline-end: 2px solid var(--copper-500); }
-        .ba-msg-error { background: rgba(220,38,38,.1); color: var(--status-urgent, #dc2626); align-self: flex-start; border-inline-start: 2px solid var(--status-urgent); }
+        .ba-msg-user { background: color-mix(in srgb, var(--accent-primary) 10%, transparent); align-self: flex-end; border-inline-end: 2px solid var(--copper-500); }
+        .ba-msg-error { background: color-mix(in srgb, var(--status-urgent) 10%, transparent); color: var(--status-urgent, var(--status-urgent)); align-self: flex-start; border-inline-start: 2px solid var(--status-urgent); }
 
         .ba-controls { padding: 12px; border-top: 1px solid var(--stone-700); }
 
@@ -592,7 +592,7 @@ export default function BrowserAgentView({ onClose, initialTask }) {
           cursor: pointer; transition: background 0.15s ease;
         }
         .ba-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-        .ba-btn-primary { background: var(--copper-500); color: var(--stone-950); width: 100%; }
+        .ba-btn-primary { background: var(--copper-500); color:var(--text-on-accent); width: 100%; }
         .ba-btn-primary:hover:not(:disabled) { background: var(--copper-600); }
         .ba-btn-secondary { background: var(--stone-700); color: var(--text-primary); }
         .ba-btn-secondary:hover:not(:disabled) { background: var(--stone-600); }
@@ -619,7 +619,7 @@ export default function BrowserAgentView({ onClose, initialTask }) {
         @keyframes ba-spin { to { transform: rotate(360deg); } }
 
         .ba-done { text-align: center; }
-        .ba-done p { margin: 0 0 12px; font-weight: 600; color: var(--status-success, #16a34a); }
+        .ba-done p { margin: 0 0 12px; font-weight: 600; color: var(--status-success, var(--status-success)); }
 
         .ba-error-actions { display: flex; gap: 8px; }
         .ba-error-actions .ba-btn { flex: 1; }
